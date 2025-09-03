@@ -1,0 +1,13 @@
+{%extends 'employe/layout.html'%}
+
+    {%block content%}
+        <div class="w-full bg-base-200">
+            <form action="" method="POST" class="space-y-4 flex flex-col">
+                <h2>Etes vous sur de vouloir Supprimer cet employé ({{employe.nom}}) ?</h2>
+                <i>Cette action est irreversible...</i>
+                {% csrf_token %}
+                <button class="btn btn-error" type="submit">Confirmer la suppression</button>
+                <a href="{%url 'liste_employe'%}" class="btn btn-primary">Annuler</a>
+            </form>
+        </div>
+    {%endblock%}

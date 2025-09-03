@@ -1,0 +1,17 @@
+{%extends 'employe/layout.html'%}
+
+    {%block content%}
+        <div class="w-full bg-base-200">
+            <h2>Ajouter un nouvel employé</h2>
+            <form method="POST" class="space-y-4 w-full">
+                {% csrf_token %}
+
+                {{form.nom}}
+                {{form.email}}
+                {{form.poste}}
+                {{form.salaire}}
+
+                <button class="btn btn-primary" type="submit" >Enregistrer</button>
+            </form>
+        </div>
+    {%endblock%}
